@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kobi's Birthday Countdown</title>
+    <!-- פונטים בסגנון הלוגו: Dancing Script לשם ו-Archivo Black למספרים -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500&family=Archivo+Black&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-green: #0d2a23; 
+            --cream: #f3e9d4;      
+            --orange: #e7813a;     
+            --dark-orange: #a55227;
+            --yellow: #f4c542;     
+        }
+
+        body {
+            background-color: var(--dark-green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            font-family: 'Archivo Black', sans-serif;
+            color: var(--cream);
+        }
+
+        .logo-wrapper {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 40px;
+        }
+
+        .text-group {
+            margin-bottom: 25px;
+        }
+
+        .name-header {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5.5rem;
+            font-weight: 500; /* פחות בולט לבקשתך */
+            color: var(--cream);
+            margin: 0;
+            line-height: 0.8;
+            transform: rotate(-1deg);
+        }
+
+        .birthday-header {
+            font-size: 4.2rem;
+            color: var(--yellow);
+            text-transform: uppercase;
+            margin: 5px 0 0 0;
+            line-height: 1;
+            text-shadow: 3px 3px 0px var(--dark-orange);
+            letter-spacing: -1px;
+        }
+
+        .divider {
+            width: 120%;
+            height: 3px;
+            background: var(--cream);
+            margin: 15px 0 30px 0;
+            position: relative;
+            opacity: 0.8;
+        }
+
+        .divider::after {
+            content: "✦";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--dark-green);
+            padding: 0 10px;
+            color: var(--yellow);
+            font-size: 1.2rem;
+        }
+
+        /* ספירה משמאל לימין: ימים -> שעות -> דקות -> שניות */
+        .countdown-row {
+            display: flex;
+            flex-direction: row; 
+            gap: 15px;
+        }
+
+        .time-box {
+            background-color: var(--orange);
+            border: 3px solid var(--cream);
+            border-radius: 12px;
+            padding: 12px;
+            min-width: 85px;
+            box-shadow: 5px 5px 0px var(--dark-orange);
+        }
+
+        .number {
+            font-size: 2.8rem;
+            display: block;
+            line-height: 1;
+            color: var(--cream);
+            text-shadow: 2px 2px 0px var(--dark-orange);
+        }
+
+        .label {
+            font-size: 0.8rem;
+            color: var(--dark-green);
+            font-weight: bold;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .target-date {
+            margin-top: 35px;
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            color: var(--cream);
+            opacity: 0.6;
+        }
+
+        @media (max-width: 600px) {
+            .name-header { font-size: 4rem; }
+            .birthday-header { font-size: 2.5rem; }
+            .countdown-row { gap: 8px; flex-wrap: wrap; justify-content: center; }
+            .time-box { min-width: 70px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="logo-wrapper">
+        <div class="text-group">
+            <h1 class="name-header">Kobi's</h1>
+            <h2 class="birthday-header">BIRTHDAY</h2>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="countdown-row">
+            <div class="time-box">
+                <span class="number" id="days">00</span>
+                <span class="label">ימים</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="hours">00</span>
+                <span class="label">שעות</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="minutes">00</span>
+                <span class="label">דקות</span>
+            </div>
+            <div class="time-box">
+                <span class="number" id="seconds">00</span>
+                <span class="label">שניות</span>
+            </div>
+        </div>
+
+        <div class="target-date">03.07.2026 | 06:00</div>
+    </div>
+
+    <script>
+        const targetDate = new Date("July 3, 2026 06:00:00").getTime();
+
+        function update() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.querySelector(".logo-wrapper").innerHTML = "<h1 class='name-header'>Happy 40th Birthday!</h1>";
+                return;
+            }
+
+            document.getElementById("days").innerText = Math.floor(diff / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerText = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = Math.floor((diff % (1000 * 60)) / 1000).toString().padStart(2, '0');
+        }
+
+        setInterval(update, 1000);
+        update();
+    </script>
+</body>
+</html>
